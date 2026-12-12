@@ -32,8 +32,8 @@
         "locator": "Section 5, p. 45, first displayed lower bound in the paragraph defining the power-sum counting function",
         "path": "README.md",
         "prior_credit": "Edmund Landau’s two-square asymptotic settles exponent two. Trevor D. Wooley’s lower bound for three cubes gives a partial range of exponents in this question.",
-        "revision": "a41f6f63a618aca878f1ec7100d2916bdfebbb73",
-        "sha256": "d2368467d11c33be9d83fafe416c9dbea2a429bc779bb492b57bc3e9e067012c"
+        "revision": "db7b5962f349a9f199a357deb953f6e9e8895442",
+        "sha256": "f963a4189eb5fa592e51e48ca95003cd6f6d39915dbcd0a12f344262cce6e514"
       },
       "state": "preparing",
       "target_digest": "4ad818a1c10f0ff38a2d56612e0e7244ce45eec20e269f0b6ad2910d40707975"
