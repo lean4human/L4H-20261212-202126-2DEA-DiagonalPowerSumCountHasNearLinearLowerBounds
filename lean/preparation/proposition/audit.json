@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The tuple can contain zeros or repeated entries. The bound on values is inclusive.",
+      "clause": "counted-sums",
+      "conclusion": "Set cardinality counts each representable value once, including values with many representations.",
+      "definitions": "A function from Fin m to the naturals supplies the bases. The sum takes the degree-th power of each entry.",
+      "dependencies": "Set.ncard and the sum over Fin m implement the same counting definition as the pinned upstream file.",
+      "hypotheses": "The values and bases are natural numbers. The condition on each counted value is that it is at most the cutoff.",
+      "nonvacuity": "The all-zero tuple represents zero. The counted set is finite because it lies inside the natural interval from zero to the cutoff.",
+      "quantifiers": "For fixed degree, term count and cutoff, the membership condition asks for the existence of a tuple with one entry for each summand.",
+      "scope_and_credit": "The count is the one defined by Erdős and Graham immediately before the two displayed bounds on printed page 45.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one, each natural number through the cutoff is a single first power.",
+      "clause": "positive-degree",
+      "conclusion": "The diagonal lower bound is required for every eligible degree.",
+      "definitions": "The natural number k is the exponent used on every base.",
+      "dependencies": "The pinned upstream part i has the same lower limit on the degree.",
+      "hypotheses": "The premise that one is at most k makes the degree a positive integer.",
+      "nonvacuity": "Degree one is eligible. Degree three is also eligible and requires the full range of tolerances.",
+      "quantifiers": "The target universally quantifies over the degree before it chooses a tolerance and a threshold.",
+      "scope_and_credit": "Landau’s asymptotic on printed page 45 gives the degree-two case because any positive power eventually exceeds the square root of the logarithm by an arbitrarily large factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At epsilon equal to one the real power is one for positive cutoffs. For larger epsilon it is at most one at cutoffs at least one.",
+      "clause": "positive-tolerance",
+      "conclusion": "The bound must hold for powers with exponents arbitrarily close to one from below.",
+      "definitions": "Real.rpow uses the real exponent one minus epsilon.",
+      "dependencies": "The positive constant in the upstream estimate at half the requested epsilon is eventually absorbed by the cutoff raised to half that epsilon.",
+      "hypotheses": "The target requires epsilon to be strictly positive.",
+      "nonvacuity": "The tolerance can be any positive real number below one, however small.",
+      "quantifiers": "For every fixed positive degree, the target quantifies over every positive real epsilon before choosing the threshold.",
+      "scope_and_credit": "Wooley’s 2015 Theorem 1.1 gives an unconditional exponent of 0.91709477 for sums of three positive cubes, which also count in the frozen definition. It yields the strict bound when epsilon is greater than 0.08290523. At equality the unspecified constant alone cannot establish the strict bound with coefficient one. Page 74 credits Hooley and Heath-Brown with a conditional estimate at exponent one minus epsilon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing the threshold to at least one lets the bound be read using positive real bases.",
+      "clause": "eventual-range",
+      "conclusion": "The inequality holds throughout the tail of cutoffs starting at that threshold.",
+      "definitions": "The comparison with the threshold is inclusive. The cutoff bounds the set of values that can be counted.",
+      "dependencies": "The natural tail is the eventual range of the upstream atTop filter.",
+      "hypotheses": "The threshold may depend on both the degree and the tolerance.",
+      "nonvacuity": "Each natural threshold admits infinitely many larger natural cutoffs.",
+      "quantifiers": "For each eligible degree and tolerance, one natural threshold works for every natural cutoff at or above it.",
+      "scope_and_credit": "The phrase about every sufficiently large cutoff on printed page 45 supplies the eventual range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoffs at least one, the values zero and one are both represented by exactly k slots, using zero padding.",
+      "clause": "strict-diagonal-bound",
+      "conclusion": "The real power of the cutoff is strictly less than the cardinality cast to the reals.",
+      "definitions": "The expression f k k x counts distinct values of sums with k terms, each of which is a power of degree k.",
+      "dependencies": "The real cast preserves the natural cardinality, and the explicit strict comparison agrees with the first display in the book.",
+      "hypotheses": "The same positive degree supplies both the power and the term count.",
+      "nonvacuity": "For degree one the count is x plus one and the power is at most x for every cutoff at least one.",
+      "quantifiers": "The strict comparison is required for every cutoff in the tail selected for the given degree and tolerance.",
+      "scope_and_credit": "This is Erdős and Graham’s first displayed lower bound on printed page 45. Their second display has a separate term count and exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4adcea0825e2b1d6ce165d95e7b6b88ca4a9a78ad664d9da933f6b56fd121d9f",
+  "repository": "lean4human/L4H-20261212-202126-2DEA-DiagonalPowerSumCountHasNearLinearLowerBounds",
+  "reviewer_operation": "site-review-UJLg6DvasehavY5F9gIYlNlTLXFrbWGA72jREUFkzic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5, printed page 45, defines the counting function and gives the diagonal lower bound first. The following display addresses fewer summands than the degree. The pinned upstream part i uses an eventual lower bound with a positive constant. Applying that statement at half the requested epsilon lets the extra power absorb the constant and makes the desired inequality strict. Conversely the strict inequality gives the upstream estimate with constant one. If the source cutoff is read as real, the count is unchanged upon taking its floor. For a cutoff at least two, its floor is at least half the cutoff, so another half-tolerance absorbs the resulting fixed factor when epsilon is below one. For epsilon at least one, the lower bound follows from counting zero and one. KaTeX 0.19.1 rendered all 21 formula occurrences in the English and Chinese statements and assumptions. Both languages preserve the diagonal indices, the power, the inequalities and the nonnegative-integer domain.",
+  "source_digest": "f963a4189eb5fa592e51e48ca95003cd6f6d39915dbcd0a12f344262cce6e514",
+  "target_id": "proposition"
+}
