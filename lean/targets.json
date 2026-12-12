@@ -24,6 +24,30 @@
           "value": "这个下界衡量加项数等于幂指数时可取得多少个不同整数。原书指出它有助于改进华林问题中的估计。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one is included and gives x plus one representable values. For epsilon at least one, a cutoff of at least one yields a real power at most one and at least two representable values.",
+        "correspondence": {
+          "conclusion": "For each degree and epsilon, the diagonal count strictly exceeds the cutoff raised to one minus epsilon at every natural cutoff from some threshold onward.",
+          "correspondence": "The second and first arguments of f both take the degree. The cutoff and the cardinality are cast to real numbers for the strict comparison.",
+          "definitions": "The target counts natural numbers at most the cutoff that admit a sum of the specified number of nonnegative powers. Each representable value contributes one to the count.",
+          "hypotheses": "The degree ranges over positive integers and epsilon ranges over positive real numbers.",
+          "reviewer": "site-review-UJLg6DvasehavY5F9gIYlNlTLXFrbWGA72jREUFkzic",
+          "scope": "The review covers the first question. The next display on page 45 has a separate bound for fewer summands than the degree.",
+          "source_statement": "The first displayed lower bound in Section 5, printed page 45, of Erdős and Graham’s Old and New Problems and Results in Combinatorial Number Theory is the source. It is the diagonal question in Erdős Problems 323."
+        },
+        "dependencies": "The target uses Mathlib cardinality, finite sums, and real powers. The comparison uses the pinned Formal Conjectures statement erdos_323.parts.i at commit 9bc65daced6ad17f08f3fada894af359ce75c38b.",
+        "domains": "Natural numbers model the cutoff, the values counted and the bases of the powers. Real numbers model epsilon and the power in the lower bound.",
+        "evidence": {
+          "audit_sha256": "d2bf4532f8d8d345c1711494d562bad88f0c06ec8f941222427a0cf8ea0404ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4adcea0825e2b1d6ce165d95e7b6b88ca4a9a78ad664d9da933f6b56fd121d9f"
+        },
+        "nonvacuity": "Every natural threshold has an unbounded tail of eligible cutoffs. The all-zero tuple represents zero even at the smallest cutoff.",
+        "preparer": "site-publication-db7b5962f349a9f199a357deb953f6e9e8895442",
+        "reviewer": "site-review-UJLg6DvasehavY5F9gIYlNlTLXFrbWGA72jREUFkzic",
+        "source_sha256": "f963a4189eb5fa592e51e48ca95003cd6f6d39915dbcd0a12f344262cce6e514",
+        "target_digest": "4ad818a1c10f0ff38a2d56612e0e7244ce45eec20e269f0b6ad2910d40707975"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "db7b5962f349a9f199a357deb953f6e9e8895442",
         "sha256": "f963a4189eb5fa592e51e48ca95003cd6f6d39915dbcd0a12f344262cce6e514"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ad818a1c10f0ff38a2d56612e0e7244ce45eec20e269f0b6ad2910d40707975"
     }
   }
